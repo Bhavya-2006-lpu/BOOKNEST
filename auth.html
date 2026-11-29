@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BOOKNEST | Welcome</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            background: #f7f4f0;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 440px;
+            background: white;
+            padding: 42px;
+            border-radius: 22px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.07);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .brand h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #6d55a3;
+        }
+
+        .brand p {
+            color: #888;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f3eff9;
+            padding: 5px;
+            border-radius: 12px;
+            margin-bottom: 28px;
+        }
+
+        .tabs button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 600;
+            background: transparent;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .tabs button.active {
+            background: white;
+            color: #6d55a3;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e5e0eb;
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            border-color: #8d74c5;
+            box-shadow: 0 0 0 3px rgba(141,116,197,0.12);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .password-wrapper button {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #6d55a3;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 11px;
+            background: #8065b5;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            background: #6d55a3;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .auth-message {
+            display: none;
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .auth-message.success {
+            display: block;
+            background: #e9f8ee;
+            color: #247a43;
+        }
+
+        .auth-message.error {
+            display: block;
+            background: #fff0f0;
+            color: #bd3535;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #8065b5;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width: 480px) {
+
+            .auth-container {
+                padding: 28px 22px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="auth-container">
+
+        <div class="brand">
+
+            <h1>BOOKNEST</h1>
+
+            <p>Your little corner of stories and possibilities.</p>
+
+        </div>
+
+
+        <!-- LOGIN / SIGNUP TABS -->
+
+        <div class="tabs">
+
+            <button type="button"
+                    id="loginTab"
+                    class="active">
+
+                Log In
+
+            </button>
+
+            <button type="button"
+                    id="signupTab">
+
+                Sign Up
+
+            </button>
+
+        </div>
+
+
+        <!-- AUTHENTICATION FORM -->
+
+        <form id="authForm">
+
+            <div id="authMessage"
+                 class="auth-message">
+            </div>
+
+
+            <!-- NAME FIELD -->
+
+            <div class="form-group"
+                 id="nameGroup"
+                 style="display:none;">
+
+                <label for="fullName">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                >
+
+            </div>
+
+
+            <!-- EMAIL FIELD -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PASSWORD FIELD -->
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button type="button"
+                            id="togglePassword">
+
+                        Show
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- SUBMIT BUTTON -->
+
+            <button type="submit"
+                    class="submit-btn"
+                    id="submitBtn">
+
+                Log In
+
+            </button>
+
+        </form>
+
+
+        <a href="index.html"
+           class="back-link">
+
+            ← Back to BOOKNEST
+
+        </a>
+
+    </main>
+
+
+    <script type="module" src="JS/auth.js"></script>
+
+</body>
+
+</html>

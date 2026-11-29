@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" href="data:,">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="BOOKNEST - Your personal library and reading management space.">
+
+    <meta name="theme-color" content="#8275b9">
+
+    <title>BOOKNEST | Your Personal Library</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- MAIN STYLESHEET -->
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- =====================================
+             SIDEBAR
+        ====================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a class="brand" href="#">
+                <span class="brand-mark">b.</span>
+
+                <span>
+                    BOOKNEST
+                    <small>YOUR READING SPACE</small>
+                </span>
+            </a>
+
+            <div class="side-label">WORKSPACE</div>
+
+            <nav class="nav-list">
+
+                <button class="nav-link active" data-view="dashboard">
+                    <span>⌂</span>
+                    Dashboard
+                </button>
+
+                <button class="nav-link" data-view="all">
+                    <span>▤</span>
+                    My Library
+                </button>
+
+                <button class="nav-link" data-view="Reading">
+                    <span>◷</span>
+                    Currently Reading
+                </button>
+
+                <button class="nav-link" data-view="Wishlist">
+                    <span>♡</span>
+                    Wishlist
+                </button>
+
+                <button class="nav-link" data-view="Read">
+                    <span>✓</span>
+                    Completed
+                </button>
+
+                <button class="nav-link" data-view="vault">
+                    <span>✎</span>
+                    Knowledge Vault
+                </button>
+
+                <button class="nav-link" data-view="insights">
+                    <span>◌</span>
+                    Reading Insights
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="side-quote">
+                    "A room without books is like a body without a soul."
+
+                    <small>— Cicero</small>
+                </div>
+
+                <button class="nav-link" id="exportSidebarBtn">
+                    <span>⇩</span>
+                    Backup Library
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <main class="main-area">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <button class="mobile-menu" id="mobileMenu" type="button"
+                    aria-label="Open navigation menu">
+                    ☰
+                </button>
+
+                <div>
+
+                    <div class="eyebrow">
+                        YOUR PERSONAL LIBRARY
+                    </div>
+
+                    <h1 id="pageTitle">
+                        A little space for big stories.
+                    </h1>
+
+                </div>
+
+
+                <div class="top-actions">
+
+                    <!-- THEME BUTTON -->
+
+                    <button class="icon-btn" id="themeToggle"
+                        type="button" aria-label="Toggle theme">
+                        ☾
+                    </button>
+
+
+                    <!-- LOGIN / SIGNUP -->
+
+                    <div class="auth-actions" id="authActions">
+
+                        <a href="auth.html?mode=login"
+                            class="btn btn-secondary">
+                            Log in
+                        </a>
+
+                        <a href="auth.html?mode=signup"
+                            class="btn btn-primary">
+                            Sign up
+                        </a>
+
+                    </div>
+
+
+                    <!-- USER PROFILE -->
+
+                    <div class="user-menu hidden" id="userMenu">
+
+                        <div class="user-avatar" id="userAvatar">
+                            B
+                        </div>
+
+                        <div class="user-details">
+
+                            <strong id="userName">Reader</strong>
+
+                            <small id="userEmail"></small>
+
+                        </div>
+
+                        <button class="btn btn-secondary"
+                            id="logoutBtn" type="button">
+                            Log out
+                        </button>
+
+                    </div>
+
+
+                    <!-- ADD BOOK -->
+
+                    <button class="btn btn-primary"
+                        id="addBookBtn" type="button">
+                        ＋ Add a book
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- =====================================
+                 DASHBOARD
+            ====================================== -->
+
+            <section id="dashboardView" class="view-section">
+
+
+                <!-- DAILY CHALLENGE -->
+
+                <div class="daily-challenge-section">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <p class="eyebrow">DAILY GOALS</p>
+                            <h2>🎯 Today's Challenge</h2>
+                        </div>
+
+                    </div>
+
+                    <div id="dailyChallengeContainer"></div>
+
+                </div>
+
+
+                <!-- READING CALENDAR -->
+
+                <div class="calendar-section">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <p class="eyebrow">YOUR CONSISTENCY</p>
+                            <h2>📅 Reading Activity Calendar</h2>
+                        </div>
+
+                    </div>
+
+                    <div id="readingCalendar"
+                        class="reading-calendar">
+                    </div>
+
+                </div>
+
+
+                <!-- READING ACHIEVEMENTS -->
+
+                <div class="achievements-section">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <p class="eyebrow">YOUR MILESTONES</p>
+                            <h2>🏆 Reading Achievements</h2>
+                        </div>
+
+                    </div>
+
+                    <div id="achievementContainer"
+                        class="achievement-container">
+                    </div>
+
+                </div>
+
+
+                <!-- HERO -->
+
+                <section class="hero">
+
+                    <div>
+
+                        <span class="eyebrow light">
+                            A CALMER WAY TO KEEP READING
+                        </span>
+
+                        <h2>
+                            Your next chapter
+                            <br>
+                            <em>starts here.</em>
+                        </h2>
+
+                        <p>
+                            Keep your books, thoughts and reading goals
+                            in one thoughtful place.
+                        </p>
+
+                        <button class="btn btn-light"
+                            id="welcomeAddBtn" type="button">
+                            Add your first book ↗
+                        </button>
+
+                    </div>
+
+
+                    <div class="hero-art">
+
+                        <div class="art-circle"></div>
+
+                        <div class="art-book book-one"></div>
+                        <div class="art-book book-two"></div>
+                        <div class="art-book book-three"></div>
+
+                        <div class="art-spark">✦</div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- BOOK STATISTICS -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <span class="stat-icon lavender">▤</span>
+
+                        <div>
+                            <p>Total Books</p>
+                            <strong id="totalBooks">0</strong>
+                        </div>
+
+                        <small>In your collection</small>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <span class="stat-icon peach">◷</span>
+
+                        <div>
+                            <p>Reading Now</p>
+                            <strong id="readingBooks">0</strong>
+                        </div>
+
+                        <small>Stories in progress</small>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <span class="stat-icon sage">✓</span>
+
+                        <div>
+                            <p>Completed</p>
+                            <strong id="completedBooks">0</strong>
+                        </div>
+
+                        <small>Books finished</small>
+
+                    </article>
+
+
+                    <article class="stat-card">
+
+                        <span class="stat-icon blue">♡</span>
+
+                        <div>
+                            <p>Wishlist</p>
+                            <strong id="wishlistBooks">0</strong>
+                        </div>
+
+                        <small>For another day</small>
+
+                    </article>
+
+                </section>
+
+
+                <!-- READING GOAL -->
+
+                <section class="goal-panel">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            YOUR READING INTENTION
+                        </span>
+
+                        <h3 id="goalHeading">
+                            A little reading, often.
+                        </h3>
+
+                        <p id="goalSubtext">
+                            Set a yearly goal and make room for more stories.
+                        </p>
+
+                    </div>
+
+
+                    <div class="goal-progress">
+
+                        <div class="goal-numbers">
+
+                            <strong id="goalProgressText">
+                                0 / 12 books
+                            </strong>
+
+                            <button class="text-btn"
+                                id="editGoalBtn" type="button">
+                                Edit goal ↗
+                            </button>
+
+                        </div>
+
+
+                        <div class="progress-track">
+
+                            <div class="progress-fill"
+                                id="goalProgressBar"
+                                style="width: 0%">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- RECENT BOOKS -->
+
+                <section class="section-block">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                YOUR COLLECTION
+                            </span>
+
+                            <h2>Recently Added</h2>
+
+                        </div>
+
+                        <button class="text-btn" data-goto="all"
+                            type="button">
+                            View Library ↗
+                        </button>
+
+                    </div>
+
+                    <div class="book-grid"
+                        id="recentBooksContainer">
+                    </div>
+
+                </section>
+
+
+                <!-- LEGACY BADGE GRID -->
+
+                <section class="section-block">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                A GENTLE NUDGE
+                            </span>
+
+                            <h2>Reading Milestones</h2>
+
+                        </div>
+
+                    </div>
+
+                    <div class="badge-grid" id="badgeGrid"></div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =====================================
+                 LIBRARY
+            ====================================== -->
+
+            <section id="libraryView"
+                class="view-section hidden">
+
+                <div class="section-heading page-section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            ALL YOUR STORIES, IN ONE PLACE
+                        </span>
+
+                        <h2 id="libraryHeading">
+                            My Library
+                        </h2>
+
+                    </div>
+
+                    <span class="muted" id="bookCount">
+                        0 books
+                    </span>
+
+                </div>
+
+
+                <!-- SEARCH AND FILTERS -->
+
+                <div class="toolbar">
+
+                    <label class="search-box">
+
+                        <span>⌕</span>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search title, author or genre..."
+                        >
+
+                    </label>
+
+
+                    <select id="statusFilter">
+
+                        <option value="All">All Statuses</option>
+                        <option value="Reading">Reading</option>
+                        <option value="Wishlist">Wishlist</option>
+                        <option value="Read">Completed</option>
+
+                    </select>
+
+
+                    <select id="genreFilter">
+
+                        <option value="All">All Genres</option>
+
+                    </select>
+
+
+                    <select id="sortBooks">
+
+                        <option value="newest">Recently Added</option>
+                        <option value="oldest">Oldest Added</option>
+                        <option value="title">Title A-Z</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="progress">Reading Progress</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- BOOK CONTAINER -->
+
+                <div class="book-grid" id="bookContainer"></div>
+
+            </section>
+
+
+            <!-- =====================================
+                 KNOWLEDGE VAULT
+            ====================================== -->
+
+            <section id="vaultView"
+                class="view-section hidden">
+
+                <div class="section-heading page-section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            THOUGHTS WORTH KEEPING
+                        </span>
+
+                        <h2>Knowledge Vault</h2>
+
+                        <p class="muted">
+                            Save your notes, favourite lines and reflections.
+                        </p>
+
+                    </div>
+
+                    <button class="btn btn-primary"
+                        id="addNoteBtn" type="button">
+                        ＋ New Note
+                    </button>
+
+                </div>
+
+
+                <!-- NOTE SEARCH -->
+
+                <div class="toolbar">
+
+                    <label class="search-box">
+
+                        <span>⌕</span>
+
+                        <input
+                            type="search"
+                            id="noteSearch"
+                            placeholder="Search your notes..."
+                        >
+
+                    </label>
+
+
+                    <select id="noteTypeFilter">
+
+                        <option value="All">All Types</option>
+                        <option value="Note">Notes</option>
+                        <option value="Highlight">Highlights</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- NOTES CONTAINER -->
+
+                <div class="note-grid"
+                    id="notesContainer">
+                </div>
+
+            </section>
+
+
+            <!-- =====================================
+                 READING INSIGHTS
+            ====================================== -->
+
+            <section id="insightsView"
+                class="view-section hidden">
+
+                <div class="section-heading page-section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            YOUR READING, AT A GLANCE
+                        </span>
+
+                        <h2>Reading Insights</h2>
+
+                        <p class="muted">
+                            Small steps add up to a library of progress.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INSIGHT CARDS -->
+
+                <div class="insight-grid" id="insightCards"></div>
+
+
+                <!-- GENRE INSIGHTS -->
+
+                <div class="panel">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span class="eyebrow">YOUR GENRES</span>
+                            <h2>Collection Mix</h2>
+                        </div>
+
+                    </div>
+
+                    <div id="genreInsights"
+                        class="genre-insights">
+                    </div>
+
+                </div>
+
+
+                <!-- BACKUP AND RESTORE -->
+
+                <div class="panel backup-panel">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            YOUR DATA, YOURS TO KEEP
+                        </span>
+
+                        <h2>Library Backup</h2>
+
+                        <p class="muted">
+                            Export a JSON copy of your books and notes,
+                            or restore from a previous backup.
+                        </p>
+
+                    </div>
+
+
+                    <div class="backup-actions">
+
+                        <button class="btn btn-secondary"
+                            id="exportBtn" type="button">
+                            Export JSON
+                        </button>
+
+
+                        <label class="btn btn-secondary file-label">
+
+                            Import JSON
+
+                            <input
+                                type="file"
+                                id="importInput"
+                                accept=".json,application/json"
+                                hidden
+                            >
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- =====================================
+         BOOK MODAL
+    ====================================== -->
+
+    <div class="modal-backdrop hidden" id="bookModal">
+
+        <section class="modal">
+
+            <div class="modal-head">
+
+                <div>
+                    <span class="eyebrow">ADD TO YOUR COLLECTION</span>
+                    <h2 id="modalTitle">A New Story</h2>
+                </div>
+
+                <button class="icon-btn"
+                    id="closeModalBtn"
+                    type="button"
+                    aria-label="Close book form">
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="bookForm">
+
+                <div class="form-grid">
+
+                    <label class="full">
+                        Book Title *
+
+                        <input id="bookTitle"
+                            required
+                            maxlength="150">
+                    </label>
+
+
+                    <label>
+                        Author *
+
+                        <input id="bookAuthor"
+                            required
+                            maxlength="100">
+                    </label>
+
+
+                    <label>
+                        ISBN
+
+                        <span class="inline-field">
+
+                            <input id="bookISBN"
+                                maxlength="20">
+
+                            <button type="button"
+                                class="mini-btn"
+                                id="isbnLookupBtn">
+                                Look up
+                            </button>
+
+                        </span>
+
+                    </label>
+
+
+                    <label>
+                        Pages
+
+                        <input id="bookPages"
+                            type="number"
+                            min="1">
+                    </label>
+
+
+                    <label>
+                        Genre
+
+                        <input id="bookGenre"
+                            maxlength="60">
+                    </label>
+
+
+                    <label>
+                        Status
+
+                        <select id="bookStatus">
+
+                            <option value="Wishlist">Wishlist</option>
+                            <option value="Reading">Currently Reading</option>
+                            <option value="Read">Completed</option>
+
+                        </select>
+
+                    </label>
+
+
+                    <label>
+                        Personal Rating
+
+                        <select id="bookRating">
+
+                            <option value="0">Not Rated</option>
+                            <option value="1">★☆☆☆☆</option>
+                            <option value="2">★★☆☆☆</option>
+                            <option value="3">★★★☆☆</option>
+                            <option value="4">★★★★☆</option>
+                            <option value="5">★★★★★</option>
+
+                        </select>
+
+                    </label>
+
+
+                    <label class="full">
+                        Cover Image URL
+
+                        <input id="bookCover" type="url">
+                    </label>
+
+
+                    <label class="full">
+                        Description
+
+                        <textarea id="bookDescription"
+                            rows="3">
+                        </textarea>
+                    </label>
+
+                </div>
+
+
+                <div class="modal-actions">
+
+                    <button type="button"
+                        class="btn btn-secondary"
+                        id="cancelModalBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                        class="btn btn-primary"
+                        id="submitBookBtn">
+                        Save Book
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <!-- =====================================
+         NOTE MODAL
+    ====================================== -->
+
+    <div class="modal-backdrop hidden" id="noteModal">
+
+        <section class="modal">
+
+            <div class="modal-head">
+
+                <div>
+                    <span class="eyebrow">KNOWLEDGE VAULT</span>
+                    <h2 id="noteModalTitle">Capture a Thought</h2>
+                </div>
+
+                <button class="icon-btn"
+                    id="closeNoteModalBtn"
+                    type="button"
+                    aria-label="Close note form">
+                    ×
+                </button>
+
+            </div>
+
+
+            <form id="noteForm">
+
+                <label>
+                    Related Book *
+
+                    <select id="noteBook" required></select>
+
+                </label>
+
+
+                <div class="form-grid">
+
+                    <label>
+                        Type
+
+                        <select id="noteType">
+
+                            <option value="Note">Personal Note</option>
+                            <option value="Highlight">Highlight</option>
+
+                        </select>
+
+                    </label>
+
+
+                    <label>
+                        Title
+
+                        <input id="noteTitle"
+                            maxlength="100">
+                    </label>
+
+                </div>
+
+
+                <label>
+                    Your Thought *
+
+                    <textarea
+                        id="noteContent"
+                        rows="6"
+                        required>
+                    </textarea>
+
+                </label>
+
+
+                <div class="modal-actions">
+
+                    <button type="button"
+                        class="btn btn-secondary"
+                        id="cancelNoteBtn">
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                        class="btn btn-primary">
+                        Save Note
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <!-- =====================================
+         TOAST NOTIFICATION
+    ====================================== -->
+
+    <div class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite">
+    </div>
+
+
+    <!-- =====================================
+         JAVASCRIPT FILES
+         ORDER IS IMPORTANT
+    ====================================== -->
+
+    <script src="JS/storage.js"></script>
+
+    <script src="JS/books.js"></script>
+
+    <script src="JS/notes.js"></script>
+
+    <script src="JS/goals.js"></script>
+
+    <script src="JS/streaks.js"></script>
+
+    <!-- Points must load before achievements and challenges -->
+    <script src="JS/points.js"></script>
+
+    <!-- UI helpers load before advanced achievement renderer -->
+    <script src="JS/ui.js"></script>
+
+    <script src="JS/achievements.js"></script>
+
+    <script src="JS/challenges.js"></script>
+
+    <script src="JS/api.js"></script>
+
+    <script src="JS/app.js"></script>
+
+
+    <!-- FIREBASE MODULES -->
+
+    <script type="module" src="JS/firebase.js"></script>
+
+    <script type="module" src="JS/auth-ui.js"></script>
+
+</body>
+
+</html>
