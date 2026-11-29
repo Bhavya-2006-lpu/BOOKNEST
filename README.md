@@ -165,14 +165,6 @@ To configure your own Firebase project:
 
 ---
 
-## 📸 Screenshots
-
-Screenshots of the application will be added here.
-
-<!-- Add screenshots after capturing the final application UI. -->
-
----
-
 ## 💡 Project Highlights
 
 - Modular JavaScript architecture.
@@ -197,9 +189,10 @@ Screenshots of the application will be added here.
 
 ## 👩‍💻 Author
 
-**Bhavya Mishra**
+**Bhhavya Mishra**
 
 B.Tech CSE — Generative AI
+
 
 ---
 
